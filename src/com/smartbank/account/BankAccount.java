@@ -38,6 +38,10 @@ public class BankAccount {
     }
     double incomingTransaction=0;
     double outgoingTransaction=0;
+    double TransactionType1=0;
+    double TransactionType2=0;
+    double TransactionType3=0;
+    double TransactionType4=0;
 
 
     public double getBalance(int enteredPin) {
@@ -63,7 +67,7 @@ public class BankAccount {
     public void deposit(double amount, int enteredPin) {
         if ((amount > 0) && (amount <= 20000) && (enteredPin == pin)){
             balance += amount;
-            incomingTransaction+=amount;
+            TransactionType1+=amount;
             System.out.printf("TK %f Deposited\n ", amount);
 
         } else if ((amount < 0) && (amount >= 20000)) {
@@ -78,8 +82,9 @@ public class BankAccount {
 
         if ((amount > 0 )&& (amount <= transactionLimit )&& (amount <=balance )&&( enteredPin == pin)) {
             balance -= amount;
-            outgoingTransaction+=amount;
+            TransactionType2+=amount;
             System.out.printf("Tk %f withdrawn\n", amount);
+
         } else if (amount < 0) {
             System.out.printf("Invalid amount withdrawn \n");
         } else if (amount > transactionLimit) {
@@ -94,19 +99,35 @@ public class BankAccount {
     public void addTransferredAmount(double amount){
         if ((amount > 0) && (amount <= 20000)) {
             balance += amount;
-            System.out.printf("TK %f Deposited\n ", amount);
+            TransactionType4+=amount;
+
         }
         else if ((amount < 0) && (amount >= 20000)) {
-            System.out.printf("An error amount deposited\n");
+            System.out.printf("An error amount transferred\n");
         }
 
 
+    }
+    public void deductTransferAmount(double amount,int enteredPin){
+        if ((amount > 0 )&& (amount <= transactionLimit )&& (amount <=balance )&&( enteredPin == pin)) {
+            balance -= amount;
+            TransactionType3+=amount;
+
+        } else if (amount < 0) {
+            System.out.printf("Invalid amount transferred\n");
+        } else if (amount > transactionLimit) {
+            System.out.printf("Transaction  limit was exceeded \n");
+        } else if (amount > balance) {
+            System.out.printf("Insufficient funds \n");
+        } else if(enteredPin!=pin){
+            System.out.println("Invalid pin!\n");
+        }
     }
 
     public void TransferBalance(BankAccount receiver, double amount, int enteredPin) {
 //here receiver.deposit takes amount and receivers pin as parameter but i can't use any setter function to get it so make another function it will hepl to just adding the amount
         if (amount > 0 && amount <= transactionLimit && amount <= balance && enteredPin == pin) {
-            this.withdraw(amount,enteredPin);
+            this.deductTransferAmount(amount,enteredPin);
             receiver.addTransferredAmount(amount);
             System.out.printf("Transfer successfull!\n");
         } else if (amount < 0) {
@@ -134,9 +155,17 @@ public class BankAccount {
 
     public void printMiniStatement(int enteredPin) {
         if (pin == enteredPin) {
+            incomingTransaction=TransactionType1+TransactionType4;
+            outgoingTransaction=TransactionType2+TransactionType3;
             System.out.printf("Recent transaction record:\n");
             System.out.printf("Total incoming transaction:%f\n",incomingTransaction);
             System.out.printf("Total outgoing transaction:%f\n",outgoingTransaction);
+            System.out.printf("Depositted:%f\t\t",TransactionType1);
+            System.out.printf("Withdrawn:%f\t\t",TransactionType2);
+            System.out.printf("Transferred:%f\n",TransactionType3);
+
+
+
           
         }
     }
