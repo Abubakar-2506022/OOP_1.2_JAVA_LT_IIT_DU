@@ -9,11 +9,7 @@ import java.util.Scanner;
         public void showAnnualInterest(int enteredPin){
              double balance=getBalance(enteredPin);
             double annualInterest=balance*(annualInterestRate/100);
-//here this will create usage access problem
-//            System.out.printf("Account Holders Name:%s\n", accountHolderName);
-//            System.out.printf("Gender:%s\n", gender);
-//            System.out.printf("Current Balance:%f\n", balance);
-//            System.out.printf(" Transaction Limit is:%f\n", transactionLimit);
+
             System.out.printf("Annual Interest is:%f\n",annualInterest);
         }
 
