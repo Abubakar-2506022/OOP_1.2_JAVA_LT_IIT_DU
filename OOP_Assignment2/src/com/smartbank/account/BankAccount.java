@@ -51,6 +51,11 @@ public class BankAccount {
         System.out.println("Invalid pin!\n");
         return -1;
     }
+    boolean checkPin(int enteredPin){
+
+            return this.pin==enteredPin;
+
+    }
 
     public void getAccountSummary(int enteredPin) {
         if (enteredPin == pin) {
@@ -153,114 +158,10 @@ public class BankAccount {
         }
     }
 
-    public void printMiniStatement(int enteredPin) {
-        if (pin == enteredPin) {
-            incomingTransaction=TransactionType1+TransactionType4;
-            outgoingTransaction=TransactionType2+TransactionType3;
-            System.out.printf("Recent transaction record:\n");
-            System.out.printf("Total incoming transaction:%f\n",incomingTransaction);
-            System.out.printf("Total outgoing transaction:%f\n",outgoingTransaction);
-            System.out.printf("Depositted:%f\t\t",TransactionType1);
-            System.out.printf("Withdrawn:%f\t\t",TransactionType2);
-            System.out.printf("Transferred:%f\n",TransactionType3);
 
-
-
-          
-        }
-    }
 }
     
-    /*public class BankAccount {
-    private String holdersName;
-    private String accountID;
-    private String gender;
-    protected int currentBalance;
-    protected int transactionLimit;
-    public  BankAccount(String accountID,String holdersName,String gender,int currentBalance){
 
-        this.accountID=accountID;
-        this.holdersName=holdersName;
-        this.gender=gender;
-        this.currentBalance=currentBalance;
-        if(gender.equalsIgnoreCase("male")){
-            this.transactionLimit=4500;
-        }
-        else if(gender.equalsIgnoreCase("female")){
-            this.transactionLimit=5000;
-        }
-
-
-    }
-
-    public void AccountOpen(String accountID,String holdersName,String gender,int startingDeposit){
-        this.accountID=accountID;
-        this.holdersName=holdersName;
-        this.gender=gender;
-        if(startingDeposit<100) {
-            this.currentBalance = 0;
-            System.out.printf("Your initial deposit is very low!\n");
-
-        }
-        else{
-            this.currentBalance=startingDeposit;
-            System.out.printf("Account opened successfully with %d initial balance\n",startingDeposit);
-        }
-      
-
-
-    }
-    public void checkBalance(){
-        System.out.printf("Now Balance of this account is:%d \n\n\n",currentBalance);
-    }
-    public void deposit(int balance){
-        if(balance>0 && balance<=20000){
-            currentBalance+=balance;
-            System.out.printf("TK %d Deposited\n ",balance);
-
-        }
-        else {
-            System.out.printf("An error amount deposited\n");
-        }
-    }
-    public void withdraw(int balance) {
-        if (balance > 0 && balance < transactionLimit && balance <= currentBalance) {
-            currentBalance -= balance;
-           System.out.printf("Tk %d withdrawn\n",balance);
-        } else if (balance < 0) {
-            System.out.printf("Invalid amount withdrawn \n");
-        } else if (balance > transactionLimit) {
-            System.out.printf("Transaction  limit was exceeded \n");
-        } else if (balance > currentBalance) {
-            System.out.printf("Insufficient funds \n");
-        }
-    }
-    public void TransferBalance(BankAccount account1,BankAccount account2,int amount){
-
-
-
-        if (amount > 0 && amount < account1.transactionLimit && amount <= account1.currentBalance) {
-            account1.withdraw(amount);
-            account2.deposit(amount);
-        }
-        else if (amount < 0) {
-            System.out.printf("Invalid amount transferred \n");
-        } else if (amount > account1.transactionLimit) {
-            System.out.printf("Transaction  limit was exceeded \n");
-        } else if (amount > account1.currentBalance) {
-            System.out.printf("Insufficient funds \n");
-        }
-    }
-
-    public void viewAccountSummary(){
-        System.out.printf("Account ID:%s\n",accountID);
-        System.out.printf("Account Holders Name:%s\n",holdersName);
-        System.out.printf("Gender:%s\n",gender);
-        System.out.printf("Current Balance:%d\n",currentBalance);
-        System.out.printf("Limit is:%d\n",transactionLimit);
-    }
-
-     */
 
 
 

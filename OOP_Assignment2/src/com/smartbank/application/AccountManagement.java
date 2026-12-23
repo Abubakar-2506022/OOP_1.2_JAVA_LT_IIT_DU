@@ -4,6 +4,7 @@ import java.util.Scanner;
 
 import com.smartbank.account.AccountService;
 import com.smartbank.account.BankAccount;
+import com.smartbank.account.TransactionRecord;
 import com.smartbank.savings.SavingsAccount;
 
 public class AccountManagement {
@@ -131,8 +132,10 @@ public class AccountManagement {
 
                 case 7:
                       System.out.printf("Enter account 4 digit pin Number:");
-                    enteredPin=input.nextInt(); 
-                    account1.printMiniStatement(enteredPin);
+                    enteredPin=input.nextInt();
+                    TransactionRecord record=new TransactionRecord();
+
+                    record.printMiniStatement(account1,enteredPin);
                     break;
                 case 8:
                     AccountService service=new AccountService();
