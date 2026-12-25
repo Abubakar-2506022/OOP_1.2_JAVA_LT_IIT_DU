@@ -1,4 +1,4 @@
- cpackage com.wallet.service;
+package com.wallet.service;
 
 import com.wallet.exception.WalletException;
 import com.wallet.model.*;
